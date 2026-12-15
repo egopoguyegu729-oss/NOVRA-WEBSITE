@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<meta name="description" content="NOVRA Digital Studio builds elegant, modern websites and digital experiences for ambitious businesses.">
+<title>NOVRA — Digital Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+ --bg:#090d19;
+ --surface:#11182a;
+ --surface2:#171f34;
+ --purple:#b9a6ff;
+ --purple2:#8064e9;
+ --white:#f7f6ff;
+ --muted:#969db2;
+ --line:rgba(255,255,255,.10);
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button {font:inherit}
+
+.container {
+ width:min(1150px,90%);
+ margin:auto;
+}
+
+.noise {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.035;
+ z-index:20;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.ambient {
+ position:fixed;
+ width:450px;
+ height:450px;
+ border-radius:50%;
+ filter:blur(130px);
+ opacity:.10;
+ pointer-events:none;
+ z-index:-1;
+ background:var(--purple2);
+ top:10%;
+ right:-200px;
+}
+
+header {
+ position:fixed;
+ top:0;
+ width:100%;
+ z-index:30;
+ background:rgba(9,13,25,.78);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
+}
+
+nav {
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.logo {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:27px;
+ font-weight:700;
+ letter-spacing:4px;
+}
+
+.logo span {color:var(--purple)}
+
+.navlinks {
+ display:flex;
+ align-items:center;
+ gap:27px;
+}
+
+.navlinks a {
+ font-size:13px;
+ color:var(--muted);
+ transition:.3s;
+}
+
+.navlinks a:hover {color:var(--purple)}
+
+.navright {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+#language {
+ background:var(--surface);
+ color:white;
+ border:1px solid var(--line);
+ padding:9px;
+ border-radius:8px;
+}
+
+.menu-btn {
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
+}
+
+.btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:14px 21px;
+ background:var(--purple);
+ color:#101020;
+ border-radius:8px;
+ font-weight:700;
+ font-size:13px;
+ transition:.3s;
+}
+
+.btn:hover {
+ background:white;
+ transform:translateY(-3px);
+ box-shadow:0 10px 35px #b9a6ff30;
+}
+
+.btn-outline {
+ background:transparent;
+ color:white;
+ border:1px solid var(--line);
+}
+
+.btn-outline:hover {
+ background:var(--surface2);
+ color:white;
+}
+
+.hero {
+ min-height:780px;
+ padding:150px 0 100px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero-grid {
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ gap:40px;
+}
+
+.eyebrow {
+ color:var(--purple);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+
+.hero h1 {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(46px,6vw,76px);
+ line-height:1.08;
+ letter-spacing:-3px;
+ margin:25px 0;
+}
+
+.gradient {
+ background:linear-gradient(110deg,#fff,#b9a6ff 60%,#8873ed);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero-text {
+ color:var(--muted);
+ max-width:510px;
+ font-size:16px;
+ line-height:1.9;
+}
+
+.hero-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:13px;
+ margin-top:32px;
+}
+
+.hero-note {
+ margin-top:40px;
+ font-size:11px;
+ color:#737e98;
+ letter-spacing:2px;
+}
+
+/* 3D OBJECT */
+
+.scene {
+ perspective:1000px;
+ min-height:430px;
+ display:grid;
+ place-items:center;
+}
+  .orbital {
+ width:min(360px,80vw);
+ height:360px;
+ position:relative;
+ transform-style:preserve-3d;
+ animation:float 6s ease-in-out infinite;
+}
+
+.orbital-ring {
+ position:absolute;
+ width:100%;
+ height:100%;
+ border:1px solid #b9a6ff65;
+ border-radius:50%;
+ transform:rotateX(70deg) rotateZ(-25deg);
+ box-shadow:0 0 35px #b9a6ff18;
+}
+
+.orbital-ring.two {
+ transform:rotateY(65deg) rotateZ(35deg);
+ border-color:#8272d65c;
+}
+
+.orbital-ring.three {
+ transform:rotateX(70deg) rotateZ(70deg);
+ border-color:#ffffff20;
+}
+
+.core {
+ position:absolute;
+ top:50%;
+ left:50%;
+ width:155px;
+ height:155px;
+ transform:translate(-50%,-50%) translateZ(35px);
+ border-radius:35%;
+ background:
+ radial-gradient(circle at 30% 25%,#fff 0%,#e3d9ff 8%,#b9a6ff 25%,#7654d0 55%,#28204c 85%);
+ box-shadow:
+ inset -15px -20px 35px #17112d,
+ inset 10px 10px 25px #fff8,
+ 0 20px 80px #8064e980;
+ animation:core 7s ease-in-out infinite;
+}
+
+.core:after {
+ content:"N";
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:80px;
+ font-weight:700;
+ color:#fff;
+ text-shadow:0 5px 20px #483b83;
+}
+
+.orbital-dot {
+ position:absolute;
+ width:14px;
+ height:14px;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 0 25px var(--purple);
+ top:15%;
+ right:10%;
+}
+
+.orbital-label {
+ position:absolute;
+ bottom:12%;
+ left:0;
+ color:var(--purple);
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+@keyframes float {
+ 0%,100% {transform:rotateX(-5deg) rotateY(8deg) translateY(0)}
+ 50% {transform:rotateX(8deg) rotateY(-8deg) translateY(-20px)}
+}
+
+@keyframes core {
+ 0%,100% {border-radius:35%}
+ 50% {border-radius:50%;transform:translate(-50%,-50%) translateZ(55px) rotate(25deg)}
+}
+
+/* GENERAL SECTIONS */
+
+section {padding:105px 0}
+
+.section-head {
+ max-width:650px;
+ margin-bottom:48px;
+}
+
+.section-head h2 {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(32px,4vw,49px);
+ margin:16px 0;
+ letter-spacing:-1.5px;
+}
+
+.section-head p {
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.section-label {
+ color:var(--purple);
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:700;
+}
+
+.about-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.about-visual {
+ min-height:340px;
+ background:linear-gradient(135deg,#1d2540,#111525);
+ border:1px solid var(--line);
+ border-radius:22px;
+ display:grid;
+ place-items:center;
+ perspective:800px;
+ overflow:hidden;
+}
+
+.about-cube {
+ width:145px;
+ height:145px;
+ position:relative;
+ transform-style:preserve-3d;
+ animation:cube 12s linear infinite;
+}
+
+.face {
+ position:absolute;
+ width:145px;
+ height:145px;
+ border:1px solid #d7cbff99;
+ background:linear-gradient(135deg,#b9a6ff55,#8064e933);
+ box-shadow:inset 0 0 35px #b9a6ff20;
+}
+
+.front {transform:translateZ(72px)}
+.back {transform:rotateY(180deg) translateZ(72px)}
+.right {transform:rotateY(90deg) translateZ(72px)}
+.left {transform:rotateY(-90deg) translateZ(72px)}
+.top {transform:rotateX(90deg) translateZ(72px)}
+.bottom {transform:rotateX(-90deg) translateZ(72px)}
+
+@keyframes cube {
+ from {transform:rotateX(-20deg) rotateY(0)}
+ to {transform:rotateX(340deg) rotateY(360deg)}
+}
+
+.about-copy p {
+ color:var(--muted);
+ line-height:1.9;
+ margin:18px 0;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin-top:28px;
+}
+
+.stat {
+ border-left:2px solid var(--purple);
+ padding:8px 15px;
+}
+
+.stat strong {
+ display:block;
+ font-size:20px;
+ color:var(--purple);
+}
+
+.stat small {color:var(--muted)}
+
+/* SERVICES */
+
+.services {
+ background:#0d1220;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.cards {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px;
+}
+
+.card {
+ background:linear-gradient(145deg,#1a2237,#111727);
+ border:1px solid var(--line);
+ padding:27px 23px;
+ border-radius:15px;
+ transition:.35s;
+}
+
+.card:hover {
+ transform:translateY(-8px);
+ border-color:#b9a6ff80;
+ box-shadow:0 20px 45px #0005;
+}
+
+.card-icon {
+ font-size:30px;
+ margin-bottom:22px;
+}
+
+.card h3 {font-size:17px;margin-bottom:12px}
+  .card p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.card-num {
+ color:var(--purple);
+ font-size:11px;
+ margin-top:25px;
+ letter-spacing:2px;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:24px;
+}
+
+.project {
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:17px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.project:hover {
+ transform:translateY(-6px);
+ border-color:#b9a6ff75;
+}
+
+.project-art {
+ height:260px;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ position:relative;
+}
+
+.hotel-art {
+ background:linear-gradient(135deg,#433e51,#b5a2a2 50%,#1c2434);
+}
+
+.shop-art {
+ background:linear-gradient(135deg,#34234d,#a98dd1,#25213c);
+}
+
+.school-art {
+ background:linear-gradient(135deg,#182b40,#526b82,#121b2b);
+}
+
+.corp-art {
+ background:linear-gradient(135deg,#171d35,#534b84,#161b2a);
+}
+
+.mock-window {
+ width:76%;
+ min-height:160px;
+ background:#101522eF;
+ border:1px solid #ffffff50;
+ border-radius:12px;
+ box-shadow:0 25px 55px #0008;
+ padding:18px;
+ transform:perspective(700px) rotateY(-9deg) rotateX(5deg);
+}
+
+.mock-top {
+ height:8px;
+ width:40%;
+ background:var(--purple);
+ border-radius:8px;
+ margin-bottom:22px;
+}
+
+.mock-line {
+ height:7px;
+ width:80%;
+ background:#ffffff40;
+ border-radius:8px;
+ margin:10px 0;
+}
+
+.mock-line.short {width:45%}
+
+.mock-button {
+ width:65px;
+ height:20px;
+ background:var(--purple);
+ border-radius:4px;
+ margin-top:17px;
+}
+
+.project-info {padding:23px}
+
+.project-info small {
+ color:var(--purple);
+ letter-spacing:2px;
+ font-size:10px;
+}
+
+.project-info h3 {margin:10px 0}
+
+.project-info p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.project-info a {
+ display:inline-block;
+ margin-top:17px;
+ font-size:12px;
+ color:var(--purple);
+}
+
+.project-disclaimer {
+ color:var(--muted);
+ font-size:12px;
+ margin-top:25px;
+}
+
+/* PROCESS */
+
+.process-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+}
+
+.process-item {
+ border-top:1px solid #b9a6ff70;
+ padding-top:22px;
+}
+
+.process-item span {
+ font-size:12px;
+ color:var(--purple);
+}
+
+.process-item h3 {margin:15px 0 10px}
+
+.process-item p {
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+/* PRICING */
+
+.pricing {
+ background:#0d1220;
+ border-top:1px solid var(--line);
+}
+
+.price-card {
+ background:var(--surface);
+ border:1px solid var(--line);
+ padding:30px;
+ border-radius:16px;
+}
+
+.price-card.featured {
+ border-color:var(--purple);
+ box-shadow:0 0 35px #8064e91c;
+}
+
+.price-card h3 {margin-bottom:15px}
+
+.price {
+ font-size:31px;
+ color:var(--purple);
+ font-weight:800;
+ margin-bottom:12px;
+}
+
+.price-card p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.price-card ul {
+ list-style:none;
+ margin:22px 0;
+ color:#c9cbd7;
+ font-size:13px;
+}
+
+.price-card li {margin:12px 0}
+
+/* FAQ */
+
+.faq-list {
+ display:grid;
+ gap:12px;
+ max-width:800px;
+}
+
+details {
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:20px;
+}
+
+summary {
+ cursor:pointer;
+ font-weight:600;
+}
+
+details p {
+ color:var(--muted);
+ margin-top:15px;
+ font-size:14px;
+ line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact-box {
+ text-align:center;
+ padding:65px 25px;
+ background:
+ radial-gradient(ellipse at 50% 100%,#8064e94a,transparent 65%),
+ var(--surface);
+ border:1px solid #b9a6ff35;
+ border-radius:22px;
+}
+
+.contact-box h2 {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(32px,5vw,55px);
+ margin:20px 0;
+}
+
+.contact-box p {
+ color:var(--muted);
+ max-width:550px;
+ margin:0 auto;
+ line-height:1.8;
+}
+
+footer {
+ padding:35px 0;
+ border-top:1px solid var(--line);
+}
+
+.footer-inner {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:20px;
+}
+
+footer p,footer a {
+ color:var(--muted);
+ font-size:12px;
+}
+
+.footer-links {display:flex;gap:20px}
+
+/* REVEAL */
+
+.reveal {
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+ opacity:1;
+ transform:translateY(0);
+  }
+  @media(max-width:900px) {
+ .hero-grid {grid-template-columns:1fr}
+ .hero {padding-top:140px}
+ .scene {min-height:350px}
+ .cards {grid-template-columns:repeat(2,1fr)}
+ .process-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px) {
+ .container {width:90%}
+ .menu-btn {display:block}
+ .navlinks {
+  display:none;
+  position:absolute;
+  top:76px;
+  left:0;
+  width:100%;
+  padding:25px;
+  background:#101522;
+  flex-direction:column;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+ }
+ .navlinks.open {display:flex}
+ .navright .btn {display:none}
+ .hero h1 {font-size:48px}
+ .scene {min-height:310px}
+ .orbital {width:280px;height:280px}
+ .core {width:125px;height:125px}
+ .core:after {font-size:65px}
+ .about-grid {grid-template-columns:1fr}
+ .cards,.portfolio-grid,.process-grid {grid-template-columns:1fr}
+ .project-art {height:220px}
+ section {padding:75px 0}
+ .footer-inner {flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+ .reveal {opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<div class="ambient"></div>
+
+<header>
+<nav class="container">
+ <a class="logo" href="#home">NOVRA<span>.</span></a>
+
+ <div class="navlinks" id="navlinks">
+  <a href="#about" data-i="navAbout">About</a>
+  <a href="#services" data-i="navServices">Services</a>
+  <a href="#portfolio" data-i="navPortfolio">Portfolio</a>
+  <a href="#process" data-i="navProcess">Process</a>
+  <a href="#contact" data-i="navContact">Contact</a>
+ </div>
+
+ <div class="navright">
+  <select id="language" aria-label="Language">
+   <option value="en">EN</option>
+   <option value="am">አማ</option>
+   <option value="om">AFA</option>
+  </select>
+  <a class="btn" href="#contact" data-i="navButton">Let's talk ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+ </div>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+ <div class="reveal">
+  <div class="eyebrow" data-i="eyebrow">INDEPENDENT DIGITAL STUDIO · ETHIOPIA</div>
+
+  <h1 data-i="heroTitle">
+   We build the
+   <span class="gradient">future</span>
+   of your digital presence.
+  </h1>
+
+  <p class="hero-text" data-i="heroText">
+   Immersive websites. Thoughtful design. Digital experiences that help ambitious businesses stand out and move forward.
+  </p>
+
+  <div class="hero-actions">
+   <a class="btn" href="#portfolio" data-i="heroButton">Explore our work ↗</a>
+   <a class="btn btn-outline" href="#contact" data-i="heroSecondary">Start a project</a>
+  </div>
+
+  <div class="hero-note">DESIGN · DEVELOPMENT · DIGITAL EXPERIENCES</div>
+ </div>
+
+ <div class="scene reveal">
+  <div class="orbital">
+   <div class="orbital-ring"></div>
+   <div class="orbital-ring two"></div>
+   <div class="orbital-ring three"></div>
+   <div class="core"></div>
+   <div class="orbital-dot"></div>
+   <div class="orbital-label">NOVRA / 001</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container about-grid">
+ <div class="about-visual reveal">
+  <div class="about-cube">
+   <div class="face front"></div>
+   <div class="face back"></div>
+   <div class="face right"></div>
+   <div class="face left"></div>
+   <div class="face top"></div>
+   <div class="face bottom"></div>
+  </div>
+ </div>
+
+ <div class="about-copy reveal">
+  <div class="section-label">01 / ABOUT NOVRA</div>
+  <h2 class="section-title" data-i="aboutTitle">More than just a website.</h2>
+
+  <p data-i="aboutText">
+   NOVRA is an independent digital studio focused on creating meaningful online experiences. We combine thoughtful design, modern technology and creative problem-solving to help businesses establish their digital identity.
+  </p>
+
+  <p data-i="aboutText2">
+   From a simple business website to a custom digital experience, our goal is to make every project purposeful, accessible and memorable.
+  </p>
+  <div class="stats">
+   <div class="stat">
+    <strong>01</strong>
+    <small data-i="stat1">Creative thinking</small>
+   </div>
+   <div class="stat">
+    <strong>02</strong>
+    <small data-i="stat2">Modern technology</small>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+<div class="container">
+ <div class="section-head reveal">
+  <div class="section-label">02 / WHAT WE DO</div>
+  <h2 data-i="servicesTitle">Digital solutions for ambitious businesses.</h2>
+  <p data-i="servicesText">We design and develop useful digital experiences tailored to your goals.</p>
+ </div>
+
+ <div class="cards">
+  <article class="card reveal">
+   <div class="card-icon">✧</div>
+   <h3 data-i="service1">Website Development</h3>
+   <p data-i="service1Text">Responsive websites that make your business accessible across devices.</p>
+   <div class="card-num">SERVICE / 01</div>
+  </article>
+
+  <article class="card reveal">
+   <div class="card-icon">◈</div>
+   <h3 data-i="service2">UI & Web Design</h3>
+   <p data-i="service2Text">Elegant interfaces and memorable digital experiences.</p>
+   <div class="card-num">SERVICE / 02</div>
+  </article>
+
+  <article class="card reveal">
+   <div class="card-icon">⌘</div>
+   <h3 data-i="service3">E-commerce</h3>
+   <p data-i="service3Text">Product catalogs and shopping experiences for growing businesses.</p>
+   <div class="card-num">SERVICE / 03</div>
+  </article>
+
+  <article class="card reveal">
+   <div class="card-icon">↗</div>
+   <h3 data-i="service4">Website Maintenance</h3>
+   <p data-i="service4Text">Ongoing updates, improvements and technical support.</p>
+   <div class="card-num">SERVICE / 04</div>
+  </article>
+ </div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+<div class="container">
+ <div class="section-head reveal">
+  <div class="section-label">03 / SELECTED WORK</div>
+  <h2 data-i="portfolioTitle">Ideas brought to the digital world.</h2>
+  <p data-i="portfolioText">Explore our demonstration projects. Each concept showcases a different digital experience.</p>
+ </div>
+
+ <div class="portfolio-grid">
+
+  <article class="project reveal">
+   <div class="project-art hotel-art">
+    <div class="mock-window">
+     <div class="mock-top"></div>
+     <div class="mock-line"></div>
+     <div class="mock-line short"></div>
+     <div class="mock-button"></div>
+    </div>
+   </div>
+   <div class="project-info">
+    <small>HOSPITALITY / CONCEPT 01</small>
+    <h3>Aurora Hotels</h3>
+    <p>A luxury hotel website concept featuring accommodation information, galleries and inquiry options.</p>
+    <a href="#contact">DISCUSS A SIMILAR PROJECT ↗</a>
+   </div>
+  </article>
+
+  <article class="project reveal">
+   <div class="project-art shop-art">
+    <div class="mock-window">
+     <div class="mock-top"></div>
+     <div class="mock-line"></div>
+     <div class="mock-line short"></div>
+     <div class="mock-button"></div>
+    </div>
+   </div>
+   <div class="project-info">
+    <small>RETAIL / CONCEPT 02</small>
+    <h3>Maison Mode</h3>
+    <p>A contemporary fashion storefront concept with a stylish product presentation.</p>
+    <a href="#contact">DISCUSS A SIMILAR PROJECT ↗</a>
+   </div>
+  </article>
+
+  <article class="project reveal">
+   <div class="project-art school-art">
+    <div class="mock-window">
+     <div class="mock-top"></div>
+     <div class="mock-line"></div>
+     <div class="mock-line short"></div>
+     <div class="mock-button"></div>
+    </div>
+   </div>
+   <div class="project-info">
+    <small>EDUCATION / CONCEPT 03</small>
+    <h3>Academia</h3>
+    <p>A modern school website concept for programs, admissions and community information.</p>
+    <a href="#contact">DISCUSS A SIMILAR PROJECT ↗</a>
+   </div>
+  </article>
+
+  <article class="project reveal">
+    <div class="project-art corp-art">
+    <div class="mock-window">
+     <div class="mock-top"></div>
+     <div class="mock-line"></div>
+     <div class="mock-line short"></div>
+     <div class="mock-button"></div>
+    </div>
+   </div>
+   <div class="project-info">
+    <small>BUSINESS / CONCEPT 04</small>
+    <h3>Vertex Group</h3>
+    <p>A professional corporate website concept built around clarity and credibility.</p>
+    <a href="#contact">DISCUSS A SIMILAR PROJECT ↗</a>
+   </div>
+  </article>
+
+ </div>
+
+ <p class="project-disclaimer" data-i="disclaimer">
+  Note: These are fictional demonstration concepts created for the NOVRA portfolio. They are not commissioned client projects.
+ </p>
+</div>
+</section>
+
+<!-- PROCESS -->
+
+<section id="process" class="services">
+<div class="container">
+ <div class="section-head reveal">
+  <div class="section-label">04 / HOW WE WORK</div>
+  <h2 data-i="processTitle">A thoughtful process. A better result.</h2>
+ </div>
+
+ <div class="process-grid">
+  <div class="process-item reveal">
+   <span>STEP 01</span>
+   <h3 data-i="step1">Discover</h3>
+   <p data-i="step1Text">We understand your business, goals and audience.</p>
+  </div>
+  <div class="process-item reveal">
+   <span>STEP 02</span>
+   <h3 data-i="step2">Design</h3>
+   <p data-i="step2Text">We plan the layout, structure and visual direction.</p>
+  </div>
+  <div class="process-item reveal">
+   <span>STEP 03</span>
+   <h3 data-i="step3">Develop</h3>
+   <p data-i="step3Text">We turn the approved concept into a working website.</p>
+  </div>
+  <div class="process-item reveal">
+   <span>STEP 04</span>
+   <h3 data-i="step4">Deliver</h3>
+   <p data-i="step4Text">We test, publish and hand over your website.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section class="pricing" id="pricing">
+<div class="container">
+ <div class="section-head reveal">
+  <div class="section-label">05 / STARTING PRICES</div>
+  <h2 data-i="pricingTitle">A starting point for every ambition.</h2>
+  <p data-i="pricingText">Transparent starting prices. Final quotations depend on project requirements.</p>
+ </div>
+
+ <div class="cards">
+  <article class="price-card reveal">
+   <h3>Starter</h3>
+   <div class="price">3,000 ETB+</div>
+   <p>For individuals and small businesses.</p>
+   <ul>
+    <li>✓ Single-page website</li>
+    <li>✓ Responsive design</li>
+    <li>✓ Contact information</li>
+    <li>✓ Social links</li>
+   </ul>
+   <a class="btn btn-outline" href="#contact">Get a quotation</a>
+  </article>
+
+  <article class="price-card featured reveal">
+   <h3>Business</h3>
+   <div class="price">7,000 ETB+</div>
+   <p>For growing businesses.</p>
+   <ul>
+    <li>✓ Up to 5 pages</li>
+    <li>✓ Custom design</li>
+    <li>✓ Contact form</li>
+    <li>✓ Basic SEO setup</li>
+   </ul>
+   <a class="btn" href="#contact">Get a quotation</a>
+  </article>
+
+  <article class="price-card reveal">
+   <h3>Premium</h3>
+   <div class="price">15,000 ETB+</div>
+   <p>For custom digital experiences.</p>
+   <ul>
+    <li>✓ Advanced layouts</li>
+    <li>✓ Custom functionality</li>
+    <li>✓ Advanced interactions</li>
+    <li>✓ Additional integrations</li>
+   </ul>
+   <a class="btn btn-outline" href="#contact">Get a quotation</a>
+  </article>
+ </div>
+
+ <p class="project-disclaimer">Domain registration, hosting, paid services and advanced integrations are quoted separately.</p>
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+<div class="container">
+ <div class="section-head reveal">
+  <div class="section-label">06 / FAQ</div>
+  <h2 data-i="faqTitle">Questions, answered.</h2>
+ </div>
+
+ <div class="faq-list reveal">
+  <details>
+   <summary>How long does a website take?</summary>
+   <p>Delivery depends on the size and complexity of the project, the content provided and the approval process. We agree on a timeline before development.</p>
+   </details>
+  <details>
+   <summary>Can you register a domain for my business?</summary>
+   <p>Yes. We can assist with domain registration. The domain should be registered in the client's name and remain under their control.</p>
+  </details>
+  <details>
+   <summary>Will my website work on mobile?</summary>
+   <p>Our website projects are designed to be responsive and tested on different screen sizes.</p>
+  </details>
+  <details>
+   <summary>Can I request changes?</summary>
+   <p>Yes. Revision rounds and the scope of changes will be agreed upon in the project proposal.</p>
+  </details>
+ </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+ <div class="contact-box reveal">
+  <div class="section-label">07 / YOUR NEXT MOVE</div>
+  <h2 data-i="contactTitle">Let's create something remarkable.</h2>
+  <p data-i="contactText">Have a business idea or a website project? Tell us what you have in mind. We'd love to hear about it.</p>
+
+  <div class="hero-actions" style="justify-content:center">
+   <a class="btn" id="whatsappLink" href="#contact">Contact on WhatsApp ↗</a>
+   <a class="btn btn-outline" id="emailLink" href="#contact">Send an email ↗</a>
+  </div>
+  <p style="margin-top:25px;font-size:11px">ETHIOPIA · DIGITAL STUDIO · WORLDWIDE AMBITION</p>
+ </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+ <div>
+  <a class="logo" href="#home">NOVRA<span>.</span></a>
+  <p style="margin-top:8px">Digital presence, engineered.</p>
+ </div>
+ <div class="footer-links">
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <p>© <span id="year"></span> NOVRA Digital Studio.</p>
+</div>
+</footer>
+
+<script>
+// ====================================
+// NOVRA CONFIGURATION
+// Add your real business contacts here.
+// ====================================
+
+const CONFIG = {
+ whatsapp: "2519XXXXXXXX",
+ email: "YOUR_EMAIL@example.com"
+};
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", () => {
+ navlinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+ link.addEventListener("click", () => {
+  navlinks.classList.remove("open");
+ });
+});
+
+// Reveal animations
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting) {
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+ observer.observe(el);
+});
+
+// Language translations
+const translations = {
+ en: {
+  navAbout:"About",navServices:"Services",
+  navPortfolio:"Portfolio",navProcess:"Process",
+  navContact:"Contact",navButton:"Let's talk ↗",
+  eyebrow:"INDEPENDENT DIGITAL STUDIO · ETHIOPIA",
+  heroTitle:'We build the <span class="gradient">future</span> of your digital presence.',
+  heroText:"Immersive websites. Thoughtful design. Digital experiences that help ambitious businesses stand out and move forward.",
+  heroButton:"Explore our work ↗",heroSecondary:"Start a project",
+  aboutTitle:"More than just a website.",
+  aboutText:"NOVRA is an independent digital studio focused on creating meaningful online experiences. We combine thoughtful design, modern technology and creative problem-solving to help businesses establish their digital identity.",
+  aboutText2:"From a simple business website to a custom digital experience, our goal is to make every project purposeful, accessible and memorable.",
+  stat1:"Creative thinking",stat2:"Modern technology",
+  servicesTitle:"Digital solutions for ambitious businesses.",
+  servicesText:"We design and develop useful digital experiences tailored to your goals.",
+   service1:"Website Development",service1Text:"Responsive websites that make your business accessible across devices.",
+  service2:"UI & Web Design",service2Text:"Elegant interfaces and memorable digital experiences.",
+  service3:"E-commerce",service3Text:"Product catalogs and shopping experiences for growing businesses.",
+  service4:"Website Maintenance",service4Text:"Ongoing updates, improvements and technical support.",
+  portfolioTitle:"Ideas brought to the digital world.",
+  portfolioText:"Explore our demonstration projects. Each concept showcases a different digital experience.",
+  disclaimer:"Note: These are fictional demonstration concepts created for the NOVRA portfolio. They are not commissioned client projects.",
+  processTitle:"A thoughtful process. A better result.",
+  step1:"Discover",step1Text:"We understand your business, goals and audience.",
+  step2:"Design",step2Text:"We plan the layout, structure and visual direction.",
+  step3:"Develop",step3Text:"We turn the approved concept into a working website.",
+  step4:"Deliver",step4Text:"We test, publish and hand over your website.",
+  pricingTitle:"A starting point for every ambition.",
+  pricingText:"Transparent starting prices. Final quotations depend on project requirements.",
+  faqTitle:"Questions, answered.",
+  contactTitle:"Let's create something remarkable.",
+  contactText:"Have a business idea or a website project? Tell us what you have in mind. We'd love to hear about it."
+ },
+ am: {
+  navAbout:"ስለ እኛ",navServices:"አገልግሎቶች",
+  navPortfolio:"ስራዎች",navProcess:"ሂደት",
+  navContact:"ያግኙን",navButton:"ያነጋግሩን ↗",
+  eyebrow:"ሁለገብ ዲጂታል ስቱዲዮ · ኢትዮጵያ",
+  heroTitle:'የዲጂታል መገኘትዎን <span class="gradient">ወደፊት</span> እንገንባ።',
+  heroText:"ንግዶች እንዲታዩ፣ ደንበኞችን እንዲያገኙ እና እንዲያድጉ ዘመናዊ ዲጂታል ልምዶችን እንፈጥራለን።",
+  heroButton:"ስራዎቻችንን ይመልከቱ ↗",heroSecondary:"ፕሮጀክት ይጀምሩ",
+  aboutTitle:"ከድረ-ገጽ በላይ።",
+  aboutText:"NOVRA ትርጉም ያላቸውን ዲጂታል ልምዶች ለመፍጠር የሚሰራ ሁለገብ ዲጂታል ስቱዲዮ ነው። የዲጂታል መለያችሁን እንዲገነቡ እንረዳለን።",
+  aboutText2:"ከቀላል ድረ-ገጽ እስከ ልዩ ዲጂታል መፍትሄዎች፣ እያንዳንዱን ፕሮጀክት ጠቃሚ እና ማራኪ እናደርጋለን።",
+  stat1:"ፈጠራ",stat2:"ዘመናዊ ቴክኖሎጂ",
+  servicesTitle:"ለንግዶች ዲጂታል መፍትሄዎች።",
+  servicesText:"በንግድዎ ግቦች ላይ የተመሰረቱ ዲጂታል ልምዶችን እንፈጥራለን።",
+  service1:"የድረ-ገጽ ግንባታ",service1Text:"ለሞባይል እና ለኮምፒውተር ተስማሚ ድረ-ገጾች።",
+  service2:"የድረ-ገጽ ዲዛይን",service2Text:"ውብ እና ማራኪ ዲጂታል ልምዶች።",
+  service3:"ኢ-ኮሜርስ",service3Text:"የምርት ካታሎጎች እና የመስመር ላይ ግብይት።",
+  service4:"የድረ-ገጽ ጥገና",service4Text:"ቀጣይ ማሻሻያዎች እና ድጋፍ።",
+  portfolioTitle:"ሀሳቦችን ወደ ዲጂታል ዓለም።",
+  portfolioText:"የማሳያ ፕሮጀክቶቻችንን ይመልከቱ።",
+  disclaimer:"ማስታወሻ፦ እነዚህ ለNOVRA ፖርትፎሊዮ የተፈጠሩ የማሳያ ፕሮጀክቶች ናቸው።",
+  processTitle:"ጥሩ ሂደት። የተሻለ ውጤት።",
+  step1:"መረዳት",step1Text:"ንግድዎን እና ግቦችዎን እንረዳለን።",
+  step2:"ዲዛይን",step2Text:"የድረ-ገጹን አቀማመጥ እናዘጋጃለን።",
+  step3:"ግንባታ",step3Text:"ዲዛይኑን ወደ ሚሰራ ድረ-ገጽ እንቀይራለን።",
+  step4:"ማስረከብ",step4Text:"እንፈትሻለን እና እናስረክባለን።",
+  pricingTitle:"ለእያንዳንዱ ግብ የመነሻ ዋጋ።",
+  pricingText:"የመነሻ ዋጋዎች። የመጨረሻ ዋጋ በፕሮጀክቱ ላይ ይመሰረታል።",
+  faqTitle:"ተደጋጋሚ ጥያቄዎች።",
+  contactTitle:"አስደናቂ ነገር እንፍጠር።",
+  contactText:"የንግድ ሀሳብ ወይም የድረ-ገጽ ፕሮጀክት አለዎት? ያነጋግሩን።"
+ },
+ om: {
+  navAbout:"Waa'ee Keenya",navServices:"Tajaajiloota",
+  navPortfolio:"Hojiiwwan",navProcess:"Adeemsa",
+  navContact:"Nu Qunnamaa",navButton:"Nu Qunnamaa ↗",
+  eyebrow:"ISTUUDIYOO DIJITAALAA HUNDA GALEESSA TA'E · ITOOPHIYAA",
+  heroTitle:'Fuuldura <span class="gradient">argama dijitaalaa</span> keessanii ni ijaarra.',
+  heroText:"Weebsaayitiiwwan ammayyaa fi muuxannoo dijitaalaa daldaltootaaf ni uumna.",
+  heroButton:"Hojii keenya ilaali ↗",heroSecondary:"Pirojektii jalqabi",
+  aboutTitle:"Weebsaayitii qofa miti.",
+  aboutText:"NOVRA istuudiyoo dijitaalaa of danda'e kan muuxannoo dijitaalaa hiika qabu uumu irratti xiyyeeffatudha.",
+  aboutText2:"Weebsaayitii salphaa irraa kaasee hanga furmaata dijitaalaa addaa, pirojektii hundumaa faayidaa qabu ni goona.",
+   stat1:"Yaada kalaqaa",stat2:"Teeknooloojii ammayyaa",
+  servicesTitle:"Furmaata dijitaalaa daldaltootaaf.",
+  servicesText:"Kaayyoo daldala keessanii irratti hundaa'uun muuxannoo dijitaalaa ni ijaarra.",
+  service1:"Ijaarsa Weebsaayitii",service1Text:"Weebsaayitii bilbilaa fi kompiitara irratti hojjetu.",
+  service2:"Dizaayinii Weebsaayitii",service2Text:"Dizaayinii qulqulluu fi bareedaa.",
+  service3:"Daldala Elektirooniksii",service3Text:"Tarree oomishaa fi bittaa interneetii.",
+  service4:"Suphaa Weebsaayitii",service4Text:"Fooyya'iinsa fi deeggarsa teeknikaa.",
+  portfolioTitle:"Yaada gara addunyaa dijitaalaatti.",
+  portfolioText:"Fakkeenya pirojektoota keenya ilaalaa.",
+  disclaimer:"Hubachiisa: Isaan kun fakkeenya hojii NOVRA ti; hojii maamiltootaa miti.",
+  processTitle:"Adeemsa gaarii. Bu'aa fooyya'aa.",
+  step1:"Hubachuu",step1Text:"Daldala keessanii fi kaayyoo keessan ni hubanna.",
+  step2:"Dizaayinii",step2Text:"Boca fi dizaayinii weebsaayitii ni qopheessina.",
+  step3:"Ijaarsa",step3Text:"Dizaayinii gara weebsaayitii hojjetutti ni jijjiirra.",
+  step4:"Geessisuu",step4Text:"Ni qoranna, ni maxxansina, ni kennina.",
+  pricingTitle:"Gatii jalqabaa kaayyoo hundaaf.",
+  pricingText:"Gatiin xumuraa fedhii pirojektii irratti hundaa'a.",
+  faqTitle:"Gaaffiiwwan yeroo baay'ee gaafataman.",
+  contactTitle:"Waan ajaa'ibsiisaa haa uumnu.",
+  contactText:"Yaada daldalaa ykn pirojektii weebsaayitii qabduu? Nu qunnamaa."
+ }
+};
+
+// Apply language
+document.getElementById("language").addEventListener("change",function(){
+ const selected = translations[this.value];
+ document.documentElement.lang = this.value;
+
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key = el.dataset.i;
+  if(selected[key]) el.innerHTML = selected[key];
+ });
+});
+
+// Contact configuration
+const wa = document.getElementById("whatsappLink");
+const email = document.getElementById("emailLink");
+
+if(/^251[79]\d{8}$/.test(CONFIG.whatsapp)) {
+ wa.href = "https://wa.me/" + CONFIG.whatsapp +
+ "?text=" + encodeURIComponent("Hello NOVRA! I would like to discuss a website project.");
+ wa.target = "_blank";
+ wa.rel = "noopener noreferrer";
+} else {
+ wa.addEventListener("click",e=>{
+  e.preventDefault();
+  alert("Please configure the NOVRA business WhatsApp number in the CONFIG section of index.html.");
+ });
+}
+
+if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONFIG.email) &&
+ !CONFIG.email.includes("example.com")) {
+ email.href = "mailto:" + CONFIG.email;
+} else {
+ email.addEventListener("click",e=>{
+  e.preventDefault();
+  alert("Please configure the NOVRA business email in index.html.");
+ });
+}
+
+// Footer year
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+</script>
+
+</body>
+</html>
