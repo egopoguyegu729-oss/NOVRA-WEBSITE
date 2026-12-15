@@ -1134,23 +1134,53 @@ footer p,footer a {
 </div>
 </section>
 
+HTML
+
 <!-- CONTACT -->
 
 <section id="contact">
 <div class="container">
  <div class="contact-box reveal">
   <div class="section-label">07 / YOUR NEXT MOVE</div>
+
   <h2 data-i="contactTitle">Let's create something remarkable.</h2>
-  <p data-i="contactText">Have a business idea or a website project? Tell us what you have in mind. We'd love to hear about it.</p>
+
+  <p data-i="contactText">
+   Have a business idea or a website project?
+   Tell us what you have in mind. We'd love to hear about it.
+  </p>
 
   <div class="hero-actions" style="justify-content:center">
-   <a class="btn" id="whatsappLink" href="#contact">Contact on WhatsApp ↗</a>
-   <a class="btn btn-outline" id="emailLink" href="#contact">Send an email ↗</a>
+   <a class="btn" id="whatsappLink" href="#contact">
+    WhatsApp ↗
+   </a>
+
+   <a class="btn btn-outline" id="emailLink" href="#contact">
+    Email ↗
+   </a>
   </div>
-  <p style="margin-top:25px;font-size:11px">ETHIOPIA · DIGITAL STUDIO · WORLDWIDE AMBITION</p>
+
+  <div class="hero-actions" style="justify-content:center;margin-top:18px">
+   <a class="btn btn-outline" id="instagramLink" href="#contact">
+    Instagram ↗
+   </a>
+
+   <a class="btn btn-outline" id="facebookLink" href="#contact">
+    Facebook ↗
+   </a>
+
+   <a class="btn btn-outline" id="tiktokLink" href="#contact">
+    TikTok ↗
+   </a>
+  </div>
+
+  <p style="margin-top:25px;font-size:11px">
+   ETHIOPIA · DIGITAL STUDIO · WORLDWIDE AMBITION
+  </p>
  </div>
 </div>
 </section>
+ 
 
 </main>
 
@@ -1328,6 +1358,25 @@ document.getElementById("language").addEventListener("change",function(){
 // Contact configuration
 const wa = document.getElementById("whatsappLink");
 const email = document.getElementById("emailLink");
+
+ // Social media links
+const instagram = document.getElementById("instagramLink");
+const facebook = document.getElementById("facebookLink");
+const tiktok = document.getElementById("tiktokLink");
+
+const socialLinks = [
+  [instagram, CONFIG.instagram],
+  [facebook, CONFIG.facebook],
+  [tiktok, CONFIG.tiktok]
+];
+
+socialLinks.forEach(([link, url]) => {
+  if (link && url) {
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+});
 
 if(/^251[79]\d{8}$/.test(CONFIG.whatsapp)) {
  wa.href = "https://wa.me/" + CONFIG.whatsapp +
