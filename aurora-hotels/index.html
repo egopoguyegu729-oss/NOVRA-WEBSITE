@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aurora Hotels — Discover exceptional stays, elegant suites and unforgettable experiences.">
+<meta name="theme-color" content="#101714">
+<title>AURORA HOTELS | Beyond Ordinary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101714;
+  --surface: #19221d;
+  --gold: #c9a96e;
+  --cream: #f5f0e6;
+  --muted: #b4b9ae;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+.topbar {
+  background: #0b100d;
+  color: var(--muted);
+  padding: 10px 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.navbar {
+  height: 86px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(16,23,20,.94);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 31px;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.nav-links a {
+  transition: color .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  background: var(--gold);
+  color: #151a15;
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.menu-btn {
+  display: none;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(8,14,11,.86), rgba(8,14,11,.22)),
+    linear-gradient(0deg, rgba(8,14,11,.55), transparent),
+    url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+
+.hero-content {
+  width: min(750px, 90%);
+  margin-left: 9%;
+  animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(65px, 9vw, 112px);
+  line-height: .88;
+  font-weight: 400;
+  max-width: 750px;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero p {
+  color: #e0dfd7;
+  max-width: 420px;
+  line-height: 1.8;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 28px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 6vw, 66px);
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.about-image {
+  height: 490px;
+  position: relative;
+}
+  .about-image img {
+  height: 100%;
+}
+
+.about-image::after {
+  content: "";
+  position: absolute;
+  inset: 15px -15px -15px 15px;
+  border: 1px solid var(--gold);
+  z-index: -1;
+}
+
+.about-copy h2 {
+  font-family: var(--serif);
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 18px 0;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.rooms {
+  background: var(--surface);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.room-card {
+  background: #111914;
+  overflow: hidden;
+  transition: transform .4s;
+}
+
+.room-card:hover {
+  transform: translateY(-9px);
+}
+
+.room-card img {
+  height: 250px;
+  transition: transform .6s;
+}
+
+.room-card:hover img {
+  transform: scale(1.05);
+}
+
+.room-info {
+  padding: 25px;
+}
+
+.room-info small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.room-info h3 {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.room-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.room-info a {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  padding: 35px 20px;
+  border: 1px solid rgba(201,169,110,.2);
+  text-align: center;
+  transition: .3s;
+}
+
+.feature:hover {
+  background: var(--surface);
+  border-color: var(--gold);
+}
+
+.feature .symbol {
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.feature h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  margin: 15px 0 8px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 15px;
+}
+
+.gallery-grid img {
+  height: 100%;
+}
+
+.gallery-grid img:first-child {
+  grid-row: span 2;
+}
+
+.gallery-grid img:last-child {
+  grid-column: span 2;
+}
+
+.booking {
+  background:
+    linear-gradient(rgba(8,14,11,.82), rgba(8,14,11,.82)),
+    url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+.booking-panel {
+  max-width: 850px;
+  margin: auto;
+  padding: 50px;
+  border: 1px solid rgba(201,169,110,.5);
+  background: rgba(16,23,20,.86);
+}
+
+.booking-panel h2 {
+  font-family: var(--serif);
+  font-size: 55px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.field input, .field select {
+  padding: 15px;
+  background: #202b24;
+  border: 1px solid #455047;
+  color: white;
+  outline: none;
+  min-width: 0;
+}
+
+.field input:focus, .field select:focus {
+  border-color: var(--gold);
+}
+
+.booking-form .btn {
+  grid-column: span 2;
+  margin-top: 8px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.contact-copy h2 {
+  font-family: var(--serif);
+  font-size: 60px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.contact-copy p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.contact-detail {
+  color: var(--gold);
+  font-size: 12px;
+  margin: 20px 0;
+}
+
+footer {
+  background: #090e0b;
+  padding: 55px 5% 25px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 38px;
+  letter-spacing: 6px;
+}
+
+.footer-logo span {
+  color: var(--gold);
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 15px 0;
+  line-height: 1.8;
+}
+
+.footer-line {
+  height: 1px;
+  background: #28332b;
+  margin: 30px 0 20px;
+}
+
+footer small {
+  color: #777f75;
+  font-size: 10px;
+  }
+  .demo-label {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  z-index: 200;
+  background: #c9a96e;
+  color: #101714;
+  padding: 9px 13px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    background: #101714;
+    flex-direction: column;
+    padding: 30px;
+    gap: 25px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .navbar > .btn {
+    display: none;
+  }
+
+  .about-grid {
+    gap: 40px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .topbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .topbar span:last-child {
+    display: none;
+  }
+
+  .navbar {
+    height: 72px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero {
+    min-height: 620px;
+    background-position: 58% center;
+  }
+
+  .hero-content {
+    margin-left: 6%;
+  }
+
+  .hero h1 {
+    font-size: 67px;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+
+  .about-copy h2, .contact-copy h2 {
+    font-size: 47px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card img {
+    height: 260px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .feature {
+    padding: 25px 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 170px 170px 170px;
+  }
+
+  .gallery-grid img:first-child {
+    grid-row: span 2;
+  }
+
+  .gallery-grid img:last-child {
+    grid-column: span 2;
+  }
+
+  .booking-panel {
+    padding: 25px 18px;
+  }
+
+  .booking-panel h2 {
+    font-size: 43px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form .btn {
+    grid-column: span 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <span>AN EXPERIENCE BEYOND EXPECTATIONS</span>
+  <span>WELCOME TO AURORA HOTELS</span>
+</div>
+
+<header class="navbar">
+  <a href="#" class="logo">AURORA<span>.</span></a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#rooms">ROOMS</a>
+    <a href="#experiences">EXPERIENCES</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <a href="#booking" class="btn">Book a Stay</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE ART OF EXCEPTIONAL LIVING</div>
+    <h1>Beyond<br>Ordinary.<br><em>Beyond You.</em></h1>
+    <p>
+      Discover a world where timeless elegance meets
+      extraordinary hospitality. Your unforgettable
+      escape begins here.
+    </p>
+    <a href="#rooms" class="btn">Discover Our Rooms</a>
+  </div>
+
+  <div class="hero-bottom">
+    <span>EXCEPTIONAL STAYS</span>
+    <span>EST. 2025 · CONCEPT DESIGN</span>
+    <span>01 — 04</span>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid reveal">
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85"
+        alt="Luxury hotel surrounded by beautiful scenery">
+    </div>
+
+    <div class="about-copy">
+      <div class="eyebrow">OUR PHILOSOPHY</div>
+      <h2>More Than a Stay. A Feeling.</h2>
+      <p>
+        At Aurora Hotels, every detail is thoughtfully
+        designed to create moments worth remembering.
+        From peaceful mornings to extraordinary evenings,
+        discover hospitality reimagined.
+      </p>
+      <p>
+        Experience exceptional spaces, thoughtful service
+        and an atmosphere that makes every visit special.
+      </p>
+      <a href="#experiences" class="btn">Explore Aurora</a>
+    </div>
+  </div>
+</section>
+
+<section class="section rooms" id="rooms">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">YOUR PRIVATE SANCTUARY</div>
+      <h2>Rooms & Suites</h2>
+      <p>
+        Every room is a carefully curated retreat,
+        designed for comfort, relaxation and refined living.
+      </p>
+    </div>
+
+    <div class="room-grid">
+      <article class="room-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+          alt="Elegant deluxe hotel room">
+        <div class="room-info">
+          <small>01 / COMFORT</small>
+          <h3>Deluxe Room</h3>
+          <p>A peaceful retreat with elegant interiors and thoughtful details.</p>
+          <a href="#booking">EXPLORE ROOM →</a>
+        </div>
+      </article>
+
+      <article class="room-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+          alt="Premium hotel suite">
+        <div class="room-info">
+          <small>02 / ELEGANCE</small>
+          <h3>Executive Suite</h3>
+          <p>Spacious luxury and a refined atmosphere for exceptional stays.</p>
+          <a href="#booking">EXPLORE ROOM →</a>
+        </div>
+      </article>
+
+      <article class="room-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85"
+          alt="Private luxury villa">
+        <div class="room-info">
+          <small>03 / EXCLUSIVITY</small>
+          <h3>Private Villa</h3>
+          <p>Discover privacy, tranquility and a more personal escape.</p>
+          <a href="#booking">EXPLORE ROOM →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experiences">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">THE AURORA EXPERIENCE</div>
+      <h2>Designed Around You</h2>
+      <p>
+        Thoughtful experiences bring every moment
+        together in perfect harmony.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="symbol">✧</div>
+        <h3>Fine Dining</h3>
+        <p>Exceptional flavors and memorable dining experiences.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="symbol">◇</div>
+        <h3>Wellness</h3>
+        <p>Find balance and relaxation in peaceful surroundings.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="symbol">⌂</div>
+        <h3>Private Events</h3>
+        <p>Beautiful settings for meaningful celebrations.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="symbol">◎</div>
+        <h3>Personal Service</h3>
+        <p>Attentive hospitality throughout your stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rooms">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">A GLIMPSE OF AURORA</div>
+      <h2>Moments to Remember</h2>
+      <p>Explore the atmosphere of an exceptional escape.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85" alt="Luxury hotel exterior">
+      <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=800&q=85" alt="Hotel swimming pool">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=85" alt="Hotel architecture">
+      <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85" alt="Luxury hotel interior">
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="container">
+    <div class="booking-panel reveal">
+      <div class="eyebrow" style="text-align:center">YOUR JOURNEY STARTS HERE</div>
+      <h2>Reserve Your Escape</h2>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="field">
+          <label for="guestName">Full Name</label>
+          <input id="guestName" type="text" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="guestEmail">Email Address</label>
+          <input id="guestEmail" type="email" placeholder="Your email" required>
+        </div>
+
+        <div class="field">
+          <label for="checkin">Check In</label>
+          <input id="checkin" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="checkout">Check Out</label>
+          <input id="checkout" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="roomType">Room Preference</label>
+          <select id="roomType">
+            <option>Deluxe Room</option>
+            <option>Executive Suite</option>
+            <option>Private Villa</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Submit Booking Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-grid reveal">
+    <div class="contact-copy">
+      <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
+      <h2>Your Next Escape Awaits.</h2>
+      <p>
+        Have a question or planning a special visit?
+        Our hospitality team would be delighted to assist.
+      </p>
+      <div class="contact-detail">✉ hello@example.com</div>
+      <div class="contact-detail">☎ +000 000 000 000</div>
+      <div class="contact-detail">⌖ Location: Demonstration Address</div>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85"
+        alt="Elegant hotel architecture"
+        style="height:350px">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-logo">AURORA<span>.</span></div>
+  <p>BEYOND ORDINARY. BEYOND YOU.</p>
+  <p>Exceptional stays. Extraordinary experiences.</p>
+  <div class="footer-line"></div>
+  <small>© 2026 AURORA HOTELS — FICTIONAL PORTFOLIO DEMONSTRATION BY NOVRA.</small>
+</footer>
+
+<div class="demo-label">NOVRA DEMO PROJECT</div>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// Reveal sections when they enter the screen
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+  // Demo booking inquiry — no real reservation is created
+const bookingForm = document.getElementById("bookingForm");
+
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("checkin").min = today;
+document.getElementById("checkout").min = today;
+
+document.getElementById("checkin").addEventListener("change", event => {
+  const checkout = document.getElementById("checkout");
+  checkout.min = event.target.value;
+
+  if (checkout.value && checkout.value <= event.target.value) {
+    checkout.value = "";
+  }
+});
+
+bookingForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const checkin = document.getElementById("checkin").value;
+  const checkout = document.getElementById("checkout").value;
+
+  if (checkout <= checkin) {
+    alert("Check-out must be after check-in.");
+    return;
+  }
+
+  alert(
+    "Thank you for exploring Aurora Hotels! " +
+    "This is a portfolio demonstration. " +
+    "No actual reservation has been created."
+  );
+
+  bookingForm.reset();
+});
+</script>
+
+</body>
+</html>
